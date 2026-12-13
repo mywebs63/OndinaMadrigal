@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendario de reservas</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #DEC5C5;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: #222;
+            padding: 12px;
+            line-height: 1.5;
+        }
+
+        .main-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            border: 3px solid #d50000;
+            border-radius: 10px;
+            background-color: rgba(255, 255, 255, 0.35);
+            padding: 20px 15px;
+        }
+
+        h2 {
+            color: #3465a4;
+            text-align: center;
+            font-size: 1.35rem;
+            margin-bottom: 18px;
+        }
+
+        /* Leyenda de colores adaptable */
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px 18px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .color-box {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border-radius: 3px;
+        }
+
+        /* Colores de cada casa */
+        .c1 { background-color: #d50000; }
+        .c2 { background-color: #f6bf26; }
+        .c3 { background-color: #039be5; }
+        .c4 { background-color: #8e24aa; }
+        .c5 { background-color: #0b8043; }
+
+        /* Contenedor de calendarios */
+        .calendar-wrapper {
+            width: 100%;
+            margin-bottom: 35px;
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        iframe {
+            display: block;
+            width: 100%;
+            border: 0;
+        }
+
+        /* Altura del calendario general */
+        .cal-general {
+            height: 900px;
+        }
+
+        /* Cuadrícula para calendarios individuales */
+        .houses-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .house-card {
+            background: rgba(255, 255, 255, 0.6);
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .house-title {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .cal-individual {
+            height: 320px;
+        }
+
+        /* Ajustes para pantallas medianas y grandes (Tablets y PC) */
+        @media (min-width: 768px) {
+            body {
+                padding: 25px;
+            }
+            .main-container {
+                padding: 30px;
+            }
+            h2 {
+                font-size: 1.75rem;
+            }
+            .cal-general {
+                height: 850px;
+            }
+            .houses-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <h2>Disponibilidad de las 5 casitas en conjunto</h2>
+
+        <div class="legend">
+            <span class="legend-item"><span class="color-box c1"></span> CASA 1</span>
+            <span class="legend-item"><span class="color-box c2"></span> CASA 2</span>
+            <span class="legend-item"><span class="color-box c3"></span> CASA 3</span>
+            <span class="legend-item"><span class="color-box c4"></span> CASA 4</span>
+            <span class="legend-item"><span class="color-box c5"></span> CASA 5</span>
+        </div>
+
+        <div class="calendar-wrapper">
+            <iframe class="cal-general" src="https://calendar.google.com/calendar/embed?height=600&wkst=2&ctz=Europe%2FMadrid&showPrint=0&showTitle=0&showTabs=0&showTz=0&showCalendars=0&src=OGhlM2JwMDExdG1paHF1bDZiYTFibm9lM3F1amM0bDRAaW1wb3J0LmNhbGVuZGFyLmdvb2dsZS5jb20&src=amRydGd2bWpsa2UwODVpajhnN25tOTI1bzRwMDIzamVAaW1wb3J0LmNhbGVuZGFyLmdvb2dsZS5jb20&src=ZzNzZHZrOTVhcXZ1Z2hwN3FmbzQzc21sNGFsOW1hdXFAaW1wb3J0LmNhbGVuZGFyLmdvb2dsZS5jb20&src=NDU0ZmtlZ3FhOWFlajRkMmFmMWsyaGsxb3Y4YnJyYXZAaW1wb3J0LmNhbGVuZGFyLmdvb2dsZS5jb20&src=bW8wdnBsamdmMmNnbGs5M2hlZTZvc2NuaTlkNThodnRAaW1wb3J0LmNhbGVuZGFyLmdvb2dsZS5jb20&src=MW5mOXM1cDI4c2MyNXI0cDdmdGxkbWkzY3JhOGswb3ZAaW1wb3J0LmNhbGVuZGFyLmdvb2dsZS5jb20&src=aW5jNmc3cnAwYmtodXFndGhwdm85OThxanQwbGU2dWVAaW1wb3J0LmNhbGVuZGFyLmdvb2dsZS5jb20&src=bWE1dGs2YmMwdGo1cDY5MWR1cGg4NDVrZW5nNDcwa2lAaW1wb3J0LmNhbGVuZGFyLmdvb2dsZS5jb20&src=djA0MTgwbDZtaTNqYzNyOWtrMjczbDNwMDQ0a3RrYWZAaW1wb3J0LmNhbGVuZGFyLmdvb2dsZS5jb20&src=bnBodDJlbmtnbGNqcjIxOGVsdGtoMms5ZW4xa3VhcXRAaW1wb3J0LmNhbGVuZGFyLmdvb2dsZS5jb20&color=%23d50000&color=%23f6bf26&color=%23039be5&color=%230b8043&color=%23f6bf26&color=%230b8043&color=%23039be5&color=%23d50000&color=%238e24aa&color=%238e24aa" loading="lazy"></iframe>
+        </div>
+
+        <h2>Disponibilidad de cada casita de modo independiente</h2>
+
+        <div class="houses-grid">
+            <div class="house-card">
+                <div class="house-title"><span class="color-box c1"></span> CASA 1</div>
+                <div class="calendar-wrapper" style="margin-bottom:0;">
+                    <iframe class="cal-individual" src="https://calendar.google.com/calendar/embed?height=600&wkst=2&ctz=Europe%2FMadrid&showPrint=0&showTitle=0&showTabs=0&showCalendars=0&showTz=0&src=OGhlM2JwMDExdG1paHF1bDZiYTFibm9lM3F1amM0bDRAaW1wb3J0LmNhbGVuZGFyLmdvb2dsZS5jb20&src=bWE1dGs2YmMwdGo1cDY5MWR1cGg4NDVrZW5nNDcwa2lAaW1wb3J0LmNhbGVuZGFyLmdvb2dsZS5jb20&color=%23d50000&color=%23d50000" loading="lazy"></iframe>
+                </div>
+            </div>
+
+            <div class="house-card">
+                <div class="house-title"><span class="color-box c2"></span> CASA 2</div>
+                <div class="calendar-wrapper" style="margin-bottom:0;">
+                    <iframe class="cal-individual" src="https://calendar.google.com/calendar/embed?height=600&wkst=2&ctz=Europe%2FMadrid&showPrint=0&showTitle=0&showTabs=0&showCalendars=0&showTz=0&src=amRydGd2bWpsa2UwODVpajhnN25tOTI1bzRwMDIzamVAaW1wb3J0LmNhbGVuZGFyLmdvb2dsZS5jb20&src=bW8wdnBsamdmMmNnbGs5M2hlZTZvc2NuaTlkNThodnRAaW1wb3J0LmNhbGVuZGFyLmdvb2dsZS5jb20&color=%23f6bf26&color=%23f6bf26" loading="lazy"></iframe>
+                </div>
+            </div>
+
+            <div class="house-card">
+                <div class="house-title"><span class="color-box c3"></span> CASA 3</div>
+                <div class="calendar-wrapper" style="margin-bottom:0;">
+                    <iframe class="cal-individual" src="https://calendar.google.com/calendar/embed?height=600&wkst=2&ctz=Europe%2FMadrid&showPrint=0&showTitle=0&showTabs=0&showCalendars=0&showTz=0&src=ZzNzZHZrOTVhcXZ1Z2hwN3FmbzQzc21sNGFsOW1hdXFAaW1wb3J0LmNhbGVuZGFyLmdvb2dsZS5jb20&src=aW5jNmc3cnAwYmtodXFndGhwdm85OThxanQwbGU2dWVAaW1wb3J0LmNhbGVuZGFyLmdvb2dsZS5jb20&color=%23039be5&color=%23039be5" loading="lazy"></iframe>
+                </div>
+            </div>
+
+            <div class="house-card">
+                <div class="house-title"><span class="color-box c4"></span> CASA 4</div>
+                <div class="calendar-wrapper" style="margin-bottom:0;">
+                    <iframe class="cal-individual" src="https://calendar.google.com/calendar/embed?height=600&wkst=2&ctz=Europe%2FMadrid&showPrint=0&showTitle=0&showTabs=0&showCalendars=0&showTz=0&src=djA0MTgwbDZtaTNqYzNyOWtrMjczbDNwMDQ0a3RrYWZAaW1wb3J0LmNhbGVuZGFyLmdvb2dsZS5jb20&src=bnBodDJlbmtnbGNqcjIxOGVsdGtoMms5ZW4xa3VhcXRAaW1wb3J0LmNhbGVuZGFyLmdvb2dsZS5jb20&color=%238e24aa&color=%238e24aa" loading="lazy"></iframe>
+                </div>
+            </div>
+
+            <div class="house-card">
+                <div class="house-title"><span class="color-box c5"></span> CASA 5</div>
+                <div class="calendar-wrapper" style="margin-bottom:0;">
+                    <iframe class="cal-individual" src="https://calendar.google.com/calendar/embed?height=600&wkst=2&ctz=Europe%2FMadrid&showPrint=0&showTitle=0&showTabs=0&showCalendars=0&showTz=0&src=NDU0ZmtlZ3FhOWFlajRkMmFmMWsyaGsxb3Y4YnJyYXZAaW1wb3J0LmNhbGVuZGFyLmdvb2dsZS5jb20&src=MW5mOXM1cDI4c2MyNXI0cDdmdGxkbWkzY3JhOGswb3ZAaW1wb3J0LmNhbGVuZGFyLmdvb2dsZS5jb20&color=%230b8043&color=%230b8043" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cloudflare Pages Analytics -->
+    <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9d1e2f117a2745abb1f2cc1058febd60"}'></script>
+</body>
+</html>
