@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tarifas y promociones de alojamiento rural para grupos de hasta cinco huéspedes.">
+  <title>Tarifas y Promociones | Alojamiento Rural</title>
+  <style>
+    :root {
+      --primary: #2c5e3b;
+      --accent: #d97706;
+      --bg: #f8fafc;
+      --text: #1e293b;
+      --card-bg: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 2.5rem; }
+    h1 { color: var(--primary); font-size: 2.2rem; margin-bottom: 0.5rem; }
+    .subtitle { font-style: italic; color: #475569; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.08);
+      text-align: center;
+      border-top: 4px solid var(--primary);
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+    .price { font-size: 1.8rem; font-weight: 800; color: var(--primary); }
+    .old-price { text-decoration: line-through; color: #94a3b8; font-size: 1rem; }
+    .note { text-align: center; font-size: 0.9rem; color: #64748b; margin-bottom: 2.5rem; }
+    .info-box {
+      background: var(--card-bg);
+      padding: 2rem;
+      border-radius: 12px;
+      margin-bottom: 2rem;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    .info-box h2 { color: var(--primary); margin-bottom: 1rem; }
+    .info-box ul { padding-left: 1.5rem; }
+    .cta {
+      background: var(--primary);
+      color: #fff;
+      text-align: center;
+      padding: 2rem;
+      border-radius: 12px;
+    }
+    .cta h2 { margin-bottom: 0.5rem; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Tarifas y Promociones</h1>
+      <p class="subtitle">Vive experiencias inolvidables en plena naturaleza</p>
+    </header>
+
+    <section aria-label="Tarifas por ocupación" class="grid">
+      <article class="card">
+        <h2>Parejas (1-2 huéspedes)</h2>
+        <p class="price">70 € <small>/ noche</small></p>
+      </article>
+
+      <article class="card">
+        <span class="badge">PROMOCIÓN</span>
+        <h2>3 Huéspedes</h2>
+        <p class="old-price">80 € / noche</p>
+        <p class="price">75 € <small>/ noche</small></p>
+      </article>
+
+      <article class="card">
+        <span class="badge">PROMOCIÓN</span>
+        <h2>4 Huéspedes</h2>
+        <p class="old-price">88 € / noche</p>
+        <p class="price">83 € <small>/ noche</small></p>
+      </article>
+
+      <article class="card">
+        <h2>5 Huéspedes</h2>
+        <p class="price">96 € <small>/ noche</small></p>
+        <small>Incluye cama adicional</small>
+      </article>
+    </section>
+
+    <p class="note">Tarifas anuales sujetas a cambios durante festivos y temporada alta.</p>
+
+    <section class="info-box">
+      <h2>Equipamiento de nuestros 5 alojamientos</h2>
+      <p>Cada vivienda admite hasta cinco visitantes y dispone de:</p>
+      <ul>
+        <li>Dormitorio principal con cama matrimonial.</li>
+        <li>Dormitorio secundario con dos camas individuales.</li>
+        <li>Cama plegable individual y cuna infantil disponible.</li>
+      </ul>
+    </section>
+
+    <section class="cta">
+      <h2>Bonificaciones especiales en cada reserva</h2>
+      <p>Consulta nuestras condiciones para escapadas de fin de semana o días laborables sin compromiso.</p>
+    </section>
+  </main>
+</body>
+</html>
