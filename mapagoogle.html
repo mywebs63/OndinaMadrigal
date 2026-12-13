@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dirección y mapas - La Ondina del Madrigal</title>
+    
+    <!-- Cloudflare Pages Analytics -->
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9d1e2f117a2745abb1f2cc1058febd60"}'></script>
+    
+    <style>
+        /* Estilos generales */
+        body {
+            background-color: #DEC5C5;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #000000;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .contenedor {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        /* Encabezado y enlaces GPS */
+        h1 {
+            color: #00a933;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .info-gps {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .info-gps p {
+            margin: 15px 0;
+        }
+
+        a {
+            color: #000080;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        a:hover {
+            color: #800000;
+            text-decoration: underline;
+        }
+
+        /* Cuadrícula de indicaciones (reemplaza a la antigua tabla) */
+        .grid-indicaciones {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .caja-ruta {
+            border: 3px inset #000000;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.2); /* Ligero toque de luz para mejorar lectura */
+            font-family: 'Book Antiqua', 'Times New Roman', Times, serif;
+            font-size: 1.15rem;
+            font-weight: bold;
+            color: #000080;
+        }
+
+        /* Clases para los colores destacados del texto */
+        .lugar {
+            color: #008000;
+        }
+
+        .carretera {
+            color: #ff0000;
+        }
+    </style>
+</head>
+<body>
+
+    <main class="contenedor">
+        <header>
+            <h1>Ubicación de La Ondina del Madrigal</h1>
+        </header>
+
+        <section class="info-gps">
+            <p>
+                Dirección Google GPS: <br>
+                <a href="https://goo.gl/maps/QhYPdQovk1Ld67ew5" target="_blank" rel="noopener noreferrer">
+                    https://goo.gl/maps/QhYPdQovk1Ld67ew5
+                </a>
+            </p>
+            <p>
+                <a href="https://goo.gl/maps/QhYPdQovk1Ld67ew5" target="_blank" rel="noopener noreferrer">
+                    <em>Coordenadas GPS: N 40.20672º - W 5.95839º</em>
+                </a>
+            </p>
+        </section>
+
+        <section class="grid-indicaciones">
+            <article class="caja-ruta">
+                <p>
+                    <span class="lugar">Casas del Monte</span> se sitúa en la provincia de <span class="lugar">Cáceres</span> a 3 Km. de la Autovía Ruta de la Plata <span class="carretera">A-66</span> = <span class="carretera">N-630</span> (<span class="lugar">Gijón</span>-<span class="lugar">Sevilla</span>), <span class="carretera">Salida 446</span>. A una distancia de 25 Km. de <span class="lugar">Plasencia</span> y 33 de <span class="lugar">Béjar</span> (Salamanca).
+                </p>
+            </article>
+
+            <article class="caja-ruta">
+                <p>
+                    Desde <span class="lugar">Madrid</span> se llegaría por la Autovía <span class="carretera">A-5</span> hasta <span class="lugar">Navalmoral de la Mata</span>, después poner dirección <span class="lugar">Plasencia</span> por la Autovía autonómica <span class="carretera">EX-A1</span> hasta llegar a <span class="lugar">Plasencia</span> donde tomaremos la Autovía de la Plata <span class="carretera">A-66</span> sentido a <span class="lugar">Salamanca</span>. Por último a 25 Km. de Plasencia, tomaremos la <span class="carretera">Salida 446</span> hacia <span class="lugar">Casas del Monte</span>, que encontraremos a 3 Km. de la Autovía. Tiempo de viaje desde <span class="lugar">Madrid</span>: aprox. 2 horas y 30 minutos.
+                </p>
+            </article>
+        </section>
+    </main>
+
+</body>
+</html>
