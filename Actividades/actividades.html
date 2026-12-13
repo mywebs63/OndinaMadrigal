@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <!-- Etiqueta esencial para que la web se adapte a la pantalla del móvil -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Actividades - Valle del Ambroz</title>
+  <style>
+    /* Configuración general */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #FFFF00;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #000080;
+      padding: 15px;
+      line-height: 1.4;
+    }
+
+    .contenedor {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* Cabecera y enlaces principales */
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .texto-animado {
+      display: inline-block;
+      font-size: clamp(1.4rem, 4vw, 2rem); /* Tamaño adaptable según pantalla */
+      font-weight: bold;
+      color: transparent;
+      background-clip: text;
+      -webkit-background-clip: text;
+      animation: alternarColores 1s linear infinite;
+      margin-bottom: 15px;
+    }
+
+    @keyframes alternarColores {
+      0% { background-image: linear-gradient(red, red); }
+      100% { background-image: linear-gradient(blue, blue); }
+    }
+
+    .subtitulo-enlace {
+      display: block;
+      font-size: clamp(1.3rem, 3.5vw, 1.8rem);
+      font-weight: bold;
+      color: #c9211e;
+      margin-top: 10px;
+    }
+
+    .subtitulo-enlace:hover {
+      text-decoration: underline;
+    }
+
+    /* Índice / Etiquetas de temáticas */
+    .etiquetas-tematicas {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 25px 0;
+    }
+
+    .etiqueta {
+      background-color: rgba(255, 255, 255, 0.7);
+      color: #000080;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 1rem;
+      border: 2px solid #000080;
+    }
+
+    .etiqueta.destacada {
+      background-color: #00FF00;
+    }
+
+    /* Secciones y títulos */
+    section {
+      margin-bottom: 40px;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 1.8rem;
+      color: #000080;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #000080;
+      padding-bottom: 8px;
+    }
+
+    /* Cuadrícula de imágenes adaptable (Responsive) */
+    .galeria {
+      display: grid;
+      /* Crea columnas automáticas de mínimo 260px que se ajustan al ancho del móvil */
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 15px;
+      align-items: center;
+    }
+
+    .galeria img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+      display: block;
+      object-fit: cover;
+    }
+
+    /* Imagen destacada final de sección */
+    .imagen-destacada {
+      max-width: 632px;
+      margin: 20px auto 0 auto;
+    }
+
+    .imagen-destacada img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="contenedor">
+    <header>
+      <h1>
+        <a href="../DurantesuestanciaCR.html" class="texto-animado">
+          ¡¡¡Qué ver, qué hacer, dónde comer y mucho más!!!
+        </a>
+      </h1>
+      <a href="https://visitambroz.es/guia-del-ambroz/que-ver-y-hacer/?subcat=actividades-y-turismo-activo" target="_blank" rel="noopener noreferrer" class="subtitulo-enlace">
+        Actividades en nuestro Valle del Ambroz
+      </a>
+    </header>
+
+    <!-- Etiquetas organizadas (antes dispersas con position: absolute) -->
+    <nav class="etiquetas-tematicas" aria-label="Temáticas del valle">
+      <span class="etiqueta">Paisajes de ensueño</span>
+      <span class="etiqueta destacada">Diversión</span>
+      <span class="etiqueta">Pueblos</span>
+      <span class="etiqueta">Naturaleza</span>
+      <span class="etiqueta">Senderismo</span>
+      <span class="etiqueta destacada">Recolección de frutos</span>
+      <span class="etiqueta">Monumentos</span>
+      <span class="etiqueta">Rutas en Quad</span>
+      <span class="etiqueta">Mountain bike</span>
+      <span class="etiqueta">Historia</span>
+    </nav>
+
+    <!-- Sección: Rutas a caballo -->
+    <section>
+      <h2>Rutas a caballo</h2>
+      <div class="galeria">
+        <img src="actividadescamocho_03.jpg" alt="Ruta a caballo en el Valle del Ambroz" loading="lazy">
+        <img src="actividadescamocho_02.jpg" alt="Ruta a caballo en el Valle del Ambroz" loading="lazy">
+        <img src="actividadescamocho_20.jpg" alt="Ruta a caballo en el Valle del Ambroz" loading="lazy">
+        <img src="actividadescamocho_18.jpg" alt="Ruta a caballo en el Valle del Ambroz" loading="lazy">
+        <img src="actividadescamocho_17.jpg" alt="Ruta a caballo en el Valle del Ambroz" loading="lazy">
+        <img src="actividadescamocho_09.jpg" alt="Ruta a caballo en el Valle del Ambroz" loading="lazy">
+        <img src="actividadescamocho_16.jpg" alt="Ruta a caballo en el Valle del Ambroz" loading="lazy">
+        <img src="actividadescamocho_12.jpg" alt="Ruta a caballo en el Valle del Ambroz" loading="lazy">
+        <img src="actividadescamocho_19.jpg" alt="Ruta a caballo en el Valle del Ambroz" loading="lazy">
+        <img src="actividadescamocho_15.jpg" alt="Ruta a caballo en el Valle del Ambroz" loading="lazy">
+        <img src="actividadescamocho_14.jpg" alt="Ruta a caballo en el Valle del Ambroz" loading="lazy">
+        <img src="actividadescamocho_13.jpg" alt="Ruta a caballo en el Valle del Ambroz" loading="lazy">
+        <img src="actividadescamocho_08.jpg" alt="Ruta a caballo en el Valle del Ambroz" loading="lazy">
+        <img src="actividadescamocho_07.jpg" alt="Ruta a caballo en el Valle del Ambroz" loading="lazy">
+        <img src="actividadescamocho_06.jpg" alt="Ruta a caballo en el Valle del Ambroz" loading="lazy">
+        <img src="actividadescamocho_05.jpg" alt="Ruta a caballo en el Valle del Ambroz" loading="lazy">
+        <img src="actividadescamocho_01.jpg" alt="Ruta a caballo en el Valle del Ambroz" loading="lazy">
+      </div>
+      <div class="imagen-destacada">
+        <img src="Rutas%20a%20caballo.jpg" alt="Cartel rutas a caballo" loading="lazy">
+      </div>
+    </section>
+
+    <!-- Sección: Esquí -->
+    <section>
+      <h2>Esquí</h2>
+      <div class="galeria">
+        <img src="actividadescamocho_21.jpg" alt="Esquí en La Covatilla" loading="lazy">
+        <img src="actividadescamocho_04.jpg" alt="Esquí en La Covatilla" loading="lazy">
+        <img src="actividadescamocho_10.jpg" alt="Esquí en La Covatilla" loading="lazy">
+        <img src="actividadescamocho_22.jpg" alt="Esquí en La Covatilla" loading="lazy">
+      </div>
+      <div class="imagen-destacada" style="max-width: 228px;">
+        <img src="Covatilla.gif" alt="Estación de esquí La Covatilla" loading="lazy">
+      </div>
+    </section>
+
+  </div>
+
+</body>
+</html>
