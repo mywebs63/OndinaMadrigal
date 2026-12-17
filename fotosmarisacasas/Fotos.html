@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Casas rurales - La Ondina del Madrigal</title>
+    <base target="_self">
+    <style>
+        /* Reset y estilos base */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: url('Fondocielo.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #333;
+            line-height: 1.6;
+            padding: 15px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Contenedor principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        /* Tarjetas con fondo translúcido para mejor lectura sobre el fondo de cielo */
+        .card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(6px);
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /* Barra lateral */
+        .sidebar h2, .sidebar h3 {
+            color: #008000;
+            margin-bottom: 12px;
+        }
+
+        .sidebar-title-blue {
+            color: #0000ff;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .btn-cta {
+            display: inline-block;
+            background-color: #6D41A3;
+            color: #fff;
+            font-weight: bold;
+            font-size: 1.15rem;
+            padding: 12px 18px;
+            border-radius: 10px;
+            transition: transform 0.2s, background-color 0.2s;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+
+        .btn-cta:hover {
+            background-color: #533080;
+            transform: translateY(-2px);
+        }
+
+        .btn-highlight {
+            display: inline-block;
+            background-color: #ffff00;
+            color: #008000;
+            font-weight: 700;
+            font-size: 1.2rem;
+            padding: 10px 16px;
+            border-radius: 8px;
+            border: 2px solid #008000;
+            margin-top: 10px;
+            transition: transform 0.2s;
+        }
+
+        .btn-highlight:hover {
+            transform: scale(1.03);
+        }
+
+        .reserva-img {
+            max-width: 125px;
+            height: auto;
+            border-radius: 10px;
+            transition: transform 0.2s;
+        }
+
+        .reserva-img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Widgets / Iframes responsivos */
+        .iframe-weather {
+            width: 100%;
+            max-width: 318px;
+            height: 318px;
+            border: 1px solid #10658E;
+            border-radius: 8px;
+            background: #fff;
+        }
+
+        .iframe-scroll {
+            width: 100%;
+            height: 600px; /* Ajustable según necesites */
+            border: 0;
+            border-radius: 8px;
+        }
+
+        /* Enlaces de la región */
+        .region-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .region-links a {
+            color: #800000;
+            font-size: 1.2rem;
+            font-weight: 600;
+            padding: 8px;
+            border-radius: 8px;
+            background: rgba(128, 0, 0, 0.06);
+            transition: background 0.2s;
+        }
+
+        .region-links a:hover {
+            background: rgba(128, 0, 0, 0.15);
+        }
+
+        .divider {
+            border: none;
+            border-top: 2px dashed #008000;
+            margin: 18px 0;
+            opacity: 0.4;
+        }
+
+        /* Contenido principal y cabecera */
+        .main-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .main-header .subtitle {
+            color: #800000;
+            font-family: 'Book Antiqua', Georgia, serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .main-header h1 {
+            color: #008000;
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-top: 4px;
+        }
+
+        /* Galería de imágenes adaptable */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 14px;
+        }
+
+        .gallery a {
+            display: block;
+            overflow: hidden;
+            border-radius: 10px;
+            border: 2px solid #ccc;
+            background: #fff;
+            transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .gallery a:hover {
+            transform: translateY(-3px);
+            border-color: #008000;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover; /* Mantiene todas las miniaturas uniformes y sin deformar */
+            display: block;
+        }
+
+        /* Adaptación para tablets y móviles */
+        @media (max-width: 850px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            /* En móviles, mostramos primero el título y la galería */
+            .main-content {
+                order: 2;
+            }
+
+            .sidebar {
+                order: 1;
+            }
+
+            .main-header h1 {
+                font-size: 1.9rem;
+            }
+
+            .gallery {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 10px;
+            }
+
+            .gallery img {
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Barra Lateral -->
+        <aside class="sidebar">
+            <div class="card">
+                <a href="../DurantesuestanciaCR.html" target="_self" class="btn-cta">
+                    Visitar, comer y mucho más
+                </a>
+                <p>
+                    <a target="_self" href="https://docs.google.com/forms/d/e/1FAIpQLSeAuwZyZtoFC0GmFPFFWpcYG-ZolIcUQ8tLRDD7M-N0TMidcQ/viewform">
+                        <img src="../Reserva%20directa.gif" alt="Reserva directa" class="reserva-img">
+                    </a>
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Tiempo en<br>Casas del Monte</h3>
+                <iframe 
+                    src="https://api.wo-cloud.com/content/widget/?geoObjectKey=8390271&language=es&region=ES&timeFormat=HH:mm&windUnit=kmh&systemOfMeasurement=metric&temperatureUnit=celsius" 
+                    name="CW2" 
+                    class="iframe-weather"
+                    scrolling="no" 
+                    frameborder="0"
+                    title="Tiempo en Casas del Monte">
+                </iframe>
+            </div>
+
+            <div class="card">
+                <h3 style="color: #3a6ca3; font-size: 1.6rem;">Casas del Monte</h3>
+                <a target="_blank" href="https://martilgeneral.pages.dev/CDM/todocasasdelmonte/todocasas.html" class="btn-highlight">
+                    Conoce el pueblo
+                </a>
+            </div>
+
+            <div class="card">
+                
+
+                <hr class="divider">
+
+                <p class="sidebar-title-blue">Región</p>
+                <ul class="region-links">
+                    <li><a target="_top" href="https://www.ayto-caceres.es/">Cáceres</a></li>
+                    <li><a target="_top" href="https://www.i-bejar.com/">Béjar</a></li>
+                    <li><a target="_top" href="https://www.plasencia.es/web/">Plasencia</a></li>
+                    <li><a target="_top" href="https://www.hervas.es/">Hervás</a></li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <iframe 
+                    name="I1" 
+                    src="scrollcamocho.html" 
+                    class="iframe-scroll"
+                    frameborder="0"
+                    title="Información adicional">
+                    El explorador no admite los marcos flotantes o no está configurado actualmente para mostrarlos.
+                </iframe>
+            </div>
+        </aside>
+
+        <!-- Contenido Principal -->
+        <main class="main-content">
+            <div class="card">
+                <header class="main-header">
+                    <p class="subtitle">Casas rurales</p>
+                    <h1>La Ondina del Madrigal</h1>
+                </header>
+
+                <section class="gallery">
+                    <a href="Casascamocho_01.JPG"><img src="Casascamocho_01_small.JPG" alt="Casa rural 1" loading="lazy"></a>
+                    <a href="Casascamocho_12.JPG"><img src="Casascamocho_12_small.JPG" alt="Casa rural 2" loading="lazy"></a>
+                    <a href="Casascamocho_15.JPG"><img src="Casascamocho_15_small.JPG" alt="Casa rural 3" loading="lazy"></a>
+                    <a href="casitas%20623.jpg"><img src="casitas%20623_small.jpg" alt="Casitas" loading="lazy"></a>
+                    <a href="habita-armario%20espejo%20cama_resize.JPG"><img src="habita-armario%20espejo%20cama_resize_small.JPG" alt="Habitación con armario y espejo" loading="lazy"></a>
+                    <a href="Casascamocho_11.JPG"><img src="Casascamocho_11_small.JPG" alt="Casa rural 4" loading="lazy"></a>
+                    <a href="habitacion%20dos%20camas%20casa%201_resize.JPG"><img src="habitacion%20dos%20camas%20casa%201_resize_small.JPG" alt="Habitación dos camas casa 1" loading="lazy"></a>
+                    <a href="habitacion%20dos%20cama%20casa%203_resize.JPG"><img src="habitacion%20dos%20cama%20casa%203_resize_small.JPG" alt="Habitación dos camas casa 3" loading="lazy"></a>
+                    <a href="habitacion%20matrimonio_resize.JPG"><img src="habitacion%20matrimonio_resize_small.JPG" alt="Habitación de matrimonio" loading="lazy"></a>
+                    <a href="CIMG0431_resize.JPG"><img src="CIMG0431_resize_small.JPG" alt="Interior casa rural" loading="lazy"></a>
+                    <a href="Casascamocho_02.JPG"><img src="Casascamocho_02_small.JPG" alt="Casa rural 5" loading="lazy"></a>
+                    <a href="CIMG0435_resize.JPG"><img src="CIMG0435_resize_small.JPG" alt="Interior casa rural" loading="lazy"></a>
+                    <a href="casa%203%20rosas_resize.jpg"><img src="casa%203%20rosas_resize_small.jpg" alt="Casa 3 rosas" loading="lazy"></a>
+                    <a href="Casascamocho_18.JPG"><img src="Casascamocho_18_small.JPG" alt="Casa rural 6" loading="lazy"></a>
+                    <a href="Casascamocho_17.JPG"><img src="Casascamocho_17_small.JPG" alt="Casa rural 7" loading="lazy"></a>
+                    <a href="Casascamocho_16.JPG"><img src="Casascamocho_16_small.JPG" alt="Casa rural 8" loading="lazy"></a>
+                    <a href="Casascamocho_19.JPG"><img src="Casascamocho_19_small.JPG" alt="Casa rural 9" loading="lazy"></a>
+                    <a href="Casascamocho_09.JPG"><img src="Casascamocho_09_small.JPG" alt="Casa rural 10" loading="lazy"></a>
+                    <a href="Casascamocho_04.JPG"><img src="Casascamocho_04_small.JPG" alt="Casa rural 11" loading="lazy"></a>
+                    <a href="Casascamocho_05.JPG"><img src="Casascamocho_05_small.JPG" alt="Casa rural 12" loading="lazy"></a>
+                    <a href="Casascamocho_06.JPG"><img src="Casascamocho_06_small.JPG" alt="Casa rural 13" loading="lazy"></a>
+                    <a href="Casascamocho_08.JPG"><img src="Casascamocho_08_small.JPG" alt="Casa rural 14" loading="lazy"></a>
+                    <a href="casitas%20621.jpg"><img src="casitas%20621_small.jpg" alt="Casitas exterior" loading="lazy"></a>
+                    <a href="SANY1688.JPG"><img src="SANY1688_small.JPG" alt="Vista casa rural 1" loading="lazy"></a>
+                    <a href="SANY1681.jpg"><img src="SANY1681_small.jpg" alt="Vista casa rural 2" loading="lazy"></a>
+                    <a href="Casascamocho_03.JPG"><img src="Casascamocho_03_small.JPG" alt="Casa rural 15" loading="lazy"></a>
+                </section>
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>
